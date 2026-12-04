@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-mint: var(--mint);
+  --color-brand: var(--brand);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+}
+
+/* DOOSSH brand palette — light theme only */
+:root {
+  --background: #ffffff;
+  --foreground: #14291d;
+  --card: #ffffff;
+  --card-foreground: #14291d;
+  --popover: #ffffff;
+  --popover-foreground: #14291d;
+  --primary: #007d3c;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f8f6;
+  --secondary-foreground: #14291d;
+  --muted: #f5f8f6;
+  --muted-foreground: #64748b;
+  --accent: #e9fff0;
+  --accent-foreground: #14291d;
+  --mint: #e9fff0;
+  --brand: #00ff59;
+  --destructive: #b42318;
+  --border: color-mix(in oklab, #14291d 12%, transparent);
+  --input: color-mix(in oklab, #14291d 18%, transparent);
+  --ring: #007d3c;
+  --radius: 0.875rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--brand);
+    color: var(--foreground);
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-14;
+  }
+  .section-y {
+    @apply py-16 md:py-24 lg:py-28;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply inline-block size-1.5 rounded-full bg-brand;
+    box-shadow: 0 0 0 3px var(--mint);
+  }
+  /* Signature highlighter: a brand-green marker stroke behind key words */
+  .mark {
+    background-image: linear-gradient(transparent 62%, var(--brand) 62%, var(--brand) 90%, transparent 90%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding-inline: 0.06em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+.reveal-image {
+  clip-path: inset(6% 6% 6% 6% round var(--radius));
+  transition: clip-path 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-image[data-visible='true'] {
+  clip-path: inset(0 0 0 0 round 0);
+}
+
+/* Journey progress */
+.journey-fill {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+}
+.journey-fill-y {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+}
+[data-visible='true'] .journey-fill,
+[data-visible='true'] .journey-fill-y {
+  transform: none;
+}
+.journey-node {
+  background: var(--background);
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease;
+  transition-delay: var(--node-delay, 0ms);
+}
+[data-visible='true'] .journey-node {
+  background: var(--brand);
+  border-color: var(--primary);
+}
+
+/* Map route */
+.route-path {
+  stroke-dasharray: 2 9;
+  animation: route-dash 2.4s linear infinite;
+}
+@keyframes route-dash {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+.marker-pulse {
+  animation: marker-pulse 2.6s ease-out infinite;
+}
+@keyframes marker-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Page entry */
+.page-enter {
+  animation: page-enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal-image {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+  .route-path,
+  .marker-pulse,
+  .page-enter {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
