@@ -1,0 +1,8 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/eat-in/page": "app/eat-in/page.js",
+  "/for-businesses/page": "app/for-businesses/page.js",
+  "/list-your-business/page": "app/list-your-business/page.js",
+  "/page": "app/page.js"
+}

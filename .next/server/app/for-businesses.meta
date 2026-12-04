@@ -1,0 +1,35 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/for-businesses/layout,_N_T_/for-businesses/page,_N_T_/for-businesses"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/for-businesses/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/41592ae79b57be8a7fafa28a713a5f3a001a68d553e1d37c010264b7c8cea67e/$/for-businesses",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/for-businesses/page"
+    },
+    "isFallback": false
+  }
+}

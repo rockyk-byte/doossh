@@ -1,0 +1,35 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/eat-in/layout,_N_T_/eat-in/page,_N_T_/eat-in"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/eat-in/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/0891ce612f8c8e861d90119d9f9b7e846f39e3e8d2fe3569cce9de9388e2b48a/$/eat-in",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/eat-in/page"
+    },
+    "isFallback": false
+  }
+}

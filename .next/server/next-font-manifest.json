@@ -1,0 +1,27 @@
+{
+  "app": {
+    "[project]/app/_not-found/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2",
+      "static/media/8056169c9d560660-s.p.41rroleoq1br7.woff2"
+    ],
+    "[project]/app/eat-in/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2",
+      "static/media/8056169c9d560660-s.p.41rroleoq1br7.woff2"
+    ],
+    "[project]/app/for-businesses/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2",
+      "static/media/8056169c9d560660-s.p.41rroleoq1br7.woff2"
+    ],
+    "[project]/app/list-your-business/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2",
+      "static/media/8056169c9d560660-s.p.41rroleoq1br7.woff2"
+    ],
+    "[project]/app/page": [
+      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2",
+      "static/media/8056169c9d560660-s.p.41rroleoq1br7.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}
